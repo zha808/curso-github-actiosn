@@ -1,0 +1,19 @@
+name: primer workflow
+
+run-name: Estoy aprendiendo Github Actions
+
+on: [push]
+
+permissions:
+    contents: read
+
+jobs:
+  verificar_archivo_inicial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Definir variable
+        uses: echo "USERNAME=${{ github.actor }}" >> $GITHUB_ENV
+      - name: Ejecutar archivo
+        uses: python main.py
